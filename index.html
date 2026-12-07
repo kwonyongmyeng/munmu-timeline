@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>문무 연표</title>
+<style>
+  :root{
+    --paper:#f3ead6;
+    --paper-2:#ece0c6;
+    --card:#faf5e9;
+    --ink:#2a2318;
+    --ink-soft:#6d6250;
+    --ink-faint:#948872;
+    --line:rgba(42,35,24,.14);
+    --line-soft:rgba(42,35,24,.08);
+    --gold:#a87c2a;
+    --gold-soft:#d9b464;
+    --celadon:#4d7a6b;
+    --red:#9a3f34;
+    --c-silla:#3a6a9c;
+    --c-baekje:#a9762c;
+    --c-goguryeo:#44785f;
+    --c-china:#a14740;
+    --c-japan:#75569a;
+    --c-west:#6b7280;
+    --shadow:0 1px 2px rgba(60,45,20,.08), 0 8px 24px -18px rgba(60,45,20,.55);
+    --r:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#15120d;
+      --paper-2:#1c1811;
+      --card:#211c14;
+      --ink:#eee5d3;
+      --ink-soft:#a99d87;
+      --ink-faint:#7d7361;
+      --line:rgba(238,229,211,.16);
+      --line-soft:rgba(238,229,211,.09);
+      --gold:#d6ab5c;
+      --gold-soft:#8a6a2c;
+      --celadon:#79ae9c;
+      --red:#d18373;
+      --c-silla:#7aa6d4;
+      --c-baekje:#d3a15b;
+      --c-goguryeo:#7cb69a;
+      --c-china:#d98880;
+      --c-japan:#ab8ed0;
+      --c-west:#9aa3b0;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -20px #000;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.62;
+    word-break:keep-all;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  /* 한지 결 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(120% 80% at 8% 0%, rgba(216,190,140,.20), transparent 60%),
+      radial-gradient(90% 60% at 100% 12%, rgba(160,120,60,.13), transparent 62%),
+      repeating-linear-gradient(94deg, rgba(120,95,55,.022) 0 2px, transparent 2px 7px),
+      repeating-linear-gradient(4deg, rgba(120,95,55,.018) 0 3px, transparent 3px 11px);
+    mix-blend-mode:multiply;
+  }
+  @media (prefers-color-scheme: dark){
+    body::before{mix-blend-mode:screen;opacity:.5}
+  }
+  .wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:0 16px}
+
+  /* ── 머리 ───────────────────────────── */
+  .hero{position:relative;padding:26px 2px 18px;overflow:hidden}
+  .hero .crown{position:absolute;right:-14px;top:-2px;width:104px;height:auto;opacity:.34}
+  .eyebrow{
+    margin:0 0 8px;font-size:11.5px;letter-spacing:.16em;color:var(--ink-faint);
+    font-weight:600;text-transform:uppercase;
+  }
+  h1{
+    font-family:"Hahmlet",serif;margin:0;font-size:33px;line-height:1.16;letter-spacing:-.01em;
+    font-weight:700;
+  }
+  h1 .thin{display:block;font-size:14px;font-weight:500;color:var(--gold);letter-spacing:.02em;margin-top:8px;font-family:"Pretendard",sans-serif}
+  .lede{margin:12px 0 0;font-size:13.5px;color:var(--ink-soft);max-width:44ch}
+  .seal{
+    position:absolute;right:16px;top:66px;width:44px;height:44px;border:2px solid var(--red);
+    color:var(--red);border-radius:6px;display:grid;place-items:center;
+    font-family:"Hahmlet",serif;font-size:15px;line-height:1.05;text-align:center;
+    font-weight:700;opacity:.82;letter-spacing:1px;transform:rotate(-4deg);
+  }
+
+  /* ── 탭 ─────────────────────────────── */
+  nav.tabs{
+    position:sticky;top:0;z-index:30;
+    display:flex;gap:4px;margin:6px 0 16px;padding:5px;
+    background:color-mix(in srgb, var(--paper) 95%, transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--line);border-radius:999px;
+  }
+  nav.tabs button{
+    flex:1;appearance:none;border:0;background:transparent;color:var(--ink-soft);
+    font:inherit;font-size:13.5px;font-weight:600;padding:9px 4px;border-radius:999px;cursor:pointer;
+    transition:background .18s, color .18s;
+  }
+  nav.tabs button[aria-selected="true"]{
+    background:var(--ink);color:var(--paper);
+  }
+  @media (prefers-color-scheme: dark){
+    nav.tabs button[aria-selected="true"]{background:var(--gold);color:#1a1610}
+  }
+
+  @media (min-width:640px){
+    nav.tabs{max-width:430px;margin-left:0}
+  }
+
+  /* ── 공통 카드 ───────────────────────── */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);
+  }
+  .section-title{
+    font-family:"Hahmlet",serif;font-size:16px;margin:22px 2px 10px;font-weight:700;
+    display:flex;align-items:baseline;gap:8px;
+  }
+  .section-title small{font-family:"Pretendard",sans-serif;font-size:11.5px;color:var(--ink-faint);font-weight:500;letter-spacing:.02em}
+  .hint{font-size:11.5px;color:var(--ink-faint);margin:8px 2px 0}
+
+  /* ── 시대 탭 ─────────────────────────── */
+  .kings{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+  .kings::-webkit-scrollbar{display:none}
+  .kings button{
+    flex:0 0 auto;appearance:none;cursor:pointer;font:inherit;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink-soft);font-size:13px;font-weight:600;white-space:nowrap;
+  }
+  .kings button[aria-pressed="true"]{
+    background:var(--gold);border-color:var(--gold);color:#1b1509;
+  }
+  @media (prefers-color-scheme: dark){
+    .kings button[aria-pressed="true"]{color:#16120a}
+  }
+  .era-hero{padding:18px 16px 16px;position:relative;overflow:hidden}
+  .era-hero .kicker{font-size:11.5px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+  .era-hero h2{font-family:"Hahmlet",serif;font-size:25px;margin:4px 0 2px;font-weight:700;line-height:1.25}
+  .era-hero .reign{font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em}
+  .era-hero p{margin:11px 0 0;font-size:13.5px;color:var(--ink-soft)}
+  .era-hero .headline{color:var(--ink);font-weight:600}
+  .spark{margin-top:14px;height:6px;border-radius:3px;background:var(--line-soft);position:relative;overflow:hidden}
+  .spark i{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--gold-soft),var(--gold));border-radius:3px}
+  .spark-l{position:relative;height:15px;margin-top:5px;font-size:10.5px;color:var(--ink-faint);letter-spacing:.04em}
+  .spark-l span{position:absolute;top:0;white-space:nowrap;transform:translateX(-50%)}
+  .spark-l span.a{transform:none}
+  .spark-l span.b{transform:translateX(-100%)}
+
+  .rulers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  @media (min-width:640px){ .rulers{grid-template-columns:repeat(4,1fr)} }
+  .rulers .r{
+    text-align:left;appearance:none;cursor:pointer;font:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 11px 12px;
+    position:relative;overflow:hidden;
+  }
+  .rulers .r::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cc,var(--line))}
+  .rulers .r .cn{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--cc,var(--ink-faint))}
+  .rulers .r .nm{display:block;font-family:"Hahmlet",serif;font-size:14.5px;font-weight:700;margin-top:2px;color:var(--ink);line-height:1.3}
+  .rulers .r .yr{display:block;font-size:10.5px;color:var(--ink-faint);margin-top:3px;letter-spacing:.02em}
+
+  .west-box{margin-top:10px;padding:14px 16px;border-radius:var(--r);border:1px dashed var(--line);
+    background:linear-gradient(180deg, color-mix(in srgb, var(--c-west) 7%, var(--card)), var(--card))}
+  .west-box .t{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--c-west)}
+  .west-box p{margin:7px 0 0;font-size:13px;color:var(--ink-soft)}
+
+  /* 사건 목록 */
+  .evlist{margin-top:10px;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:var(--card)}
+  .ev{
+    display:flex;gap:11px;width:100%;text-align:left;appearance:none;border:0;border-bottom:1px solid var(--line-soft);
+    background:transparent;font:inherit;color:inherit;padding:11px 14px;cursor:pointer;align-items:flex-start;
+  }
+  .ev:last-child{border-bottom:0}
+  .ev:active{background:rgba(150,120,60,.08)}
+  .ev .y{
+    flex:0 0 46px;font-family:"Hahmlet",serif;font-size:13.5px;font-weight:700;color:var(--gold);
+    font-variant-numeric:tabular-nums;padding-top:1px;
+  }
+  .ev .b{min-width:0;flex:1}
+  .ev .t{display:block;font-size:13.5px;line-height:1.5;color:var(--ink)}
+  .ev .c{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--cc,var(--ink-faint));margin-bottom:1px}
+  .ev .star{color:var(--red);font-size:10px;vertical-align:1px;margin-left:3px}
+
+  /* ── 연표 탭 ─────────────────────────── */
+  .tools{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+  .search{
+    display:flex;align-items:center;gap:8px;padding:0 13px;height:42px;border-radius:11px;
+    background:var(--card);border:1px solid var(--line);
+  }
+  .search svg{flex:0 0 auto;opacity:.45}
+  .search input{
+    flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:13.5px;color:var(--ink);outline:none;padding:0;
+  }
+  .search input::placeholder{color:var(--ink-faint)}
+  .search button{appearance:none;border:0;background:transparent;color:var(--ink-faint);font:inherit;font-size:16px;line-height:1;cursor:pointer;padding:4px;display:none}
+  .search.has button{display:block}
+  .filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{
+    flex:0 0 auto;appearance:none;cursor:pointer;font:inherit;font-size:12px;font-weight:600;
+    padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+    display:flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .filters button i{width:7px;height:7px;border-radius:2px;background:var(--cc,var(--ink-faint));display:inline-block}
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .filters button[aria-pressed="true"] i{background:var(--paper);opacity:.9}
+  @media (prefers-color-scheme: dark){
+    .filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1509}
+    .filters button[aria-pressed="true"] i{background:#1a1509}
+  }
+
+  .seg{display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:var(--line-soft);align-self:flex-start}
+  .seg button{
+    appearance:none;border:0;background:transparent;font:inherit;font-size:12px;font-weight:600;color:var(--ink-soft);
+    padding:5px 12px;border-radius:7px;cursor:pointer;
+  }
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+  /* 세로 연표 */
+  .tl{position:relative;margin-top:4px;padding-left:0}
+  .tl-year{display:flex;gap:12px;position:relative}
+  .tl-year .yl{
+    flex:0 0 52px;text-align:right;font-family:"Hahmlet",serif;font-weight:700;font-size:14.5px;
+    color:var(--ink-faint);font-variant-numeric:tabular-nums;padding-top:11px;
+  }
+  .tl-year.hot .yl{color:var(--gold)}
+  .tl-year .body{flex:1;min-width:0;border-left:1px solid var(--line);padding:4px 0 4px 14px;position:relative}
+  .tl-year .body::before{
+    content:"";position:absolute;left:-4px;top:17px;width:7px;height:7px;border-radius:50%;
+    background:var(--paper);border:1.6px solid var(--line);
+  }
+  .tl-year.hot .body::before{border-color:var(--gold);background:var(--gold)}
+  .tlev{
+    display:block;width:100%;text-align:left;appearance:none;border:0;background:transparent;font:inherit;
+    color:inherit;cursor:pointer;padding:3px 0;font-size:13.5px;line-height:1.5;
+  }
+  .tlev .c{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--cc);margin-right:6px}
+  .tlev .star{color:var(--red);font-size:10px;margin-left:4px}
+  .empty{padding:34px 16px;text-align:center;color:var(--ink-faint);font-size:13px}
+
+  /* 왕조 띠 */
+  .chart-scroll{
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);
+  }
+  .chart{position:relative}
+  .chart-axis{display:flex;height:26px;border-bottom:1px solid var(--line-soft)}
+  .chart-axis .lab{flex:0 0 52px;position:sticky;left:0;background:var(--card);z-index:3}
+  .chart-axis .trk{position:relative;flex:1}
+  .chart-axis .trk span{position:absolute;bottom:3px;font-size:9.5px;color:var(--ink-faint);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+  .chart-row{display:flex;height:38px;align-items:center;border-bottom:1px solid var(--line-soft)}
+  .chart-row:last-child{border-bottom:0}
+  .chart-row .lab{
+    flex:0 0 52px;position:sticky;left:0;background:var(--card);z-index:3;font-size:11px;font-weight:700;
+    color:var(--ink-soft);padding-left:10px;letter-spacing:.02em;
+  }
+  .chart-row .trk{position:relative;flex:1;height:100%}
+  .chart-row .trk .grid{position:absolute;top:0;bottom:0;width:1px;background:var(--line-soft)}
+  .bar{
+    position:absolute;top:9px;height:20px;border-radius:4px;border:0;padding:0 0 0 6px;cursor:pointer;
+    color:#fff;font:inherit;font-size:10px;font-weight:700;letter-spacing:-.02em;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;
+    opacity:.94;
+  }
+  .bar.wide{justify-content:flex-start}
+  @media (prefers-color-scheme: dark){ .bar{color:#12100c} }
+  .bar:active{opacity:.75}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;font-size:11px;color:var(--ink-faint)}
+  .chart-legend span{display:flex;align-items:center;gap:5px}
+  .chart-legend i{width:9px;height:9px;border-radius:2px;background:var(--cc)}
+
+  /* ── 인물 탭 ─────────────────────────── */
+  .pgroup{margin-top:16px}
+  .pgroup h3{
+    font-family:"Hahmlet",serif;font-size:13.5px;margin:0 0 7px 2px;font-weight:700;color:var(--cc);
+    letter-spacing:.02em;display:flex;align-items:center;gap:7px;
+  }
+  .pgroup h3 i{width:8px;height:8px;border-radius:2px;background:var(--cc);display:inline-block}
+  .acc{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--card);margin-bottom:7px}
+  .acc > button{
+    display:flex;width:100%;gap:10px;align-items:center;text-align:left;appearance:none;border:0;background:transparent;
+    font:inherit;color:inherit;padding:12px 14px;cursor:pointer;
+  }
+  .acc > button .nm{font-family:"Hahmlet",serif;font-weight:700;font-size:14.5px}
+  .acc > button .yr{margin-left:auto;font-size:10.5px;color:var(--ink-faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .acc > button .chev{transition:transform .2s;color:var(--ink-faint);font-size:11px}
+  .acc[open] > button .chev{transform:rotate(180deg)}
+  .acc .inner{padding:0 14px 14px;font-size:13px;color:var(--ink-soft)}
+  .acc .inner .sum{color:var(--ink);font-weight:600;margin-bottom:6px}
+  .acc .inner .link{
+    display:inline-block;margin-top:11px;appearance:none;border:1px solid var(--line);background:transparent;
+    color:var(--ink);font:inherit;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;
+  }
+
+  footer{margin:34px 2px 0;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-faint);line-height:1.7}
+
+  /* ── 드로어 ───────────────────────────── */
+  .scrim{
+    position:fixed;inset:0;background:rgba(25,20,12,.42);opacity:0;pointer-events:none;transition:opacity .24s;z-index:50;
+    backdrop-filter:blur(1.5px);
+  }
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:var(--card);border-top-left-radius:20px;border-top-right-radius:20px;
+    border-top:1px solid var(--line);
+    transform:translateY(102%);transition:transform .28s cubic-bezier(.32,.72,0,1);
+    max-height:82vh;display:flex;flex-direction:column;
+    box-shadow:0 -12px 40px -22px rgba(0,0,0,.5);
+  }
+  .drawer.on{transform:translateY(0)}
+  .drawer .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:9px auto 0;flex:0 0 auto}
+  .drawer .head{padding:10px 20px 12px;border-bottom:1px solid var(--line-soft);flex:0 0 auto;position:relative}
+  .drawer .head .kicker{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--cc,var(--gold))}
+  .drawer .head h2{font-family:"Hahmlet",serif;font-size:20px;margin:3px 0 0;line-height:1.3;font-weight:700;padding-right:34px}
+  .drawer .head .close{
+    position:absolute;right:14px;top:10px;appearance:none;border:0;background:var(--line-soft);color:var(--ink-soft);
+    width:28px;height:28px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;
+  }
+  .drawer .body{
+    padding:14px 20px calc(26px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:13.5px;color:var(--ink-soft);
+  }
+  .drawer .body p{margin:0 0 11px}
+  .drawer .body p.lead{color:var(--ink);font-size:14px}
+  .drawer .body h4{
+    font-size:11px;letter-spacing:.1em;color:var(--ink-faint);margin:18px 0 7px;font-weight:700;
+  }
+  .drawer .mini{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 0}
+  .drawer .mini button{
+    appearance:none;border:1px solid var(--line);background:transparent;font:inherit;color:var(--ink-soft);
+    font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer;
+  }
+  .drawer .mini button b{color:var(--cc);font-weight:700;margin-right:4px;font-size:10.5px}
+  .drawer ul.rel{list-style:none;margin:0;padding:0}
+  .drawer ul.rel li{border-left:2px solid var(--line);padding:0 0 0 11px;margin-bottom:9px;font-size:12.5px}
+  .drawer ul.rel li b{font-family:"Hahmlet",serif;color:var(--gold);font-weight:700;margin-right:5px}
+  @media (min-width:700px){
+    .drawer{left:50%;right:auto;transform:translate(-50%,102%);width:560px;border-radius:20px 20px 0 0}
+    .drawer.on{transform:translate(-50%,0)}
+  }
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="crown" viewBox="0 0 120 76" aria-hidden="true">
+      <g fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M14 62 L18 22 L38 40 L60 12 L82 40 L102 22 L106 62 Z"/>
+        <path d="M14 62 H106"/>
+        <path d="M18 22 L10 14 M102 22 L110 14 M60 12 L60 2"/>
+      </g>
+      <circle cx="60" cy="46" r="5" fill="var(--gold-soft)" stroke="none"/>
+      <circle cx="36" cy="50" r="3" fill="var(--gold-soft)" stroke="none"/>
+      <circle cx="84" cy="50" r="3" fill="var(--gold-soft)" stroke="none"/>
+    </svg>
+    <div class="seal">文武</div>
+    <p class="eyebrow">589 — 700 · 동서양 비교 연표</p>
+    <h1>문무 연표<span class="thin">신라 · 백제 · 고구려 · 당 · 왜, 그리고 서양</span></h1>
+    <p class="lede">드라마를 보다가 "이때 저 나라 왕은 누구였지?" 싶을 때, 신라의 왕을 기준으로 펼쳐 보는 역사 도감.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="era" aria-selected="true">시대</button>
+    <button role="tab" data-tab="tl" aria-selected="false">연표</button>
+    <button role="tab" data-tab="people" aria-selected="false">인물</button>
+  </nav>
+
+  <main>
+    <!-- 시대 -->
+    <section id="view-era" role="tabpanel">
+      <div class="kings" id="kingChips"></div>
+      <div class="card era-hero" id="eraHero"></div>
+      <div class="rulers" id="eraRulers"></div>
+      <div class="west-box" id="eraWest"></div>
+      <h2 class="section-title">이 시대의 사건 <small id="eraCount"></small></h2>
+      <div class="evlist" id="eraEvents"></div>
+      <p class="hint">왕이나 사건을 누르면 더 자세히 볼 수 있습니다.</p>
+    </section>
+
+    <!-- 연표 -->
+    <section id="view-tl" role="tabpanel" hidden>
+      <div class="tools">
+        <div class="search" id="searchWrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21"/></svg>
+          <input id="q" type="search" placeholder="왕 이름·사건·인물 검색 (예: 연개소문)" autocomplete="off">
+          <button id="qClear" aria-label="검색어 지우기">×</button>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="seg" id="viewToggle">
+          <button data-v="list" aria-pressed="true">세로 연표</button>
+          <button data-v="chart" aria-pressed="false">왕조 띠</button>
+        </div>
+      </div>
+      <div id="tlList"></div>
+      <div id="tlChart" hidden>
+        <div class="chart-scroll"><div class="chart" id="chart"></div></div>
+        <div class="chart-legend" id="chartLegend"></div>
+        <p class="hint">띠를 좌우로 밀어 보세요. 왕을 누르면 재위 기간과 그 시대상이 열립니다.</p>
+      </div>
+    </section>
+
+    <!-- 인물 -->
+    <section id="view-people" role="tabpanel" hidden>
+      <div id="peopleList"></div>
+    </section>
+  </main>
+
+  <footer>
+    연표는 드라마의 극적 설정이 아니라 실제 역사적 사건을 중심으로 정리했습니다. 서양의 범위는 당시 세계사의 변화를 이해할 수 있도록 유럽뿐 아니라 중동까지 포함했습니다.<br>
+    참고: 국사편찬위원회 우리역사넷 · 한국민족문화대백과사전 · 메트로폴리탄박물관 일본 역사 연표 · 《The New Cambridge History of Islam》. 일부 고대 사건의 정확한 연대와 해석에는 학계의 이견이 있습니다.
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="grab"></div>
+  <div class="head" id="dHead">
+    <div class="kicker" id="dKicker"></div>
+    <h2 id="dTitle"></h2>
+    <button class="close" id="dClose" aria-label="닫기">×</button>
+  </div>
+  <div class="body" id="dBody"></div>
+</div>
+
+<script>
+/* ══════════════════ 자료 ══════════════════ */
+const C = {
+  silla:   {name:'신라',  v:'--c-silla'},
+  baekje:  {name:'백제',  v:'--c-baekje'},
+  goguryeo:{name:'고구려',v:'--c-goguryeo'},
+  china:   {name:'수·당', v:'--c-china'},
+  japan:   {name:'왜',    v:'--c-japan'},
+  west:    {name:'서양',  v:'--c-west'}
+};
+const ORDER = ['silla','baekje','goguryeo','china','japan','west'];
+
+/* 재위: [국가, 이름, 시작, 끝, 띠 이름] */
+const RULERS = [
+  ['silla','진평왕',579,632,'진평'],['silla','선덕여왕',632,647,'선덕'],
+  ['silla','진덕여왕',647,654,'진덕'],['silla','태종무열왕',654,661,'무열'],
+  ['silla','문무왕',661,681,'문무왕'],['silla','신문왕',681,692,'신문'],
+  ['silla','효소왕',692,702,'효소'],
+
+  ['baekje','위덕왕',554,598,'위덕'],['baekje','혜왕',598,599,'혜'],
+  ['baekje','법왕',599,600,'법'],['baekje','무왕',600,641,'무왕'],
+  ['baekje','의자왕',641,660,'의자왕'],
+
+  ['goguryeo','평원왕',559,590,'평원'],['goguryeo','영양왕',590,618,'영양'],
+  ['goguryeo','영류왕',618,642,'영류'],['goguryeo','보장왕',642,668,'보장왕'],
+
+  ['china','수 문제',581,604,'문제'],['china','수 양제',604,618,'양제'],
+  ['china','당 고조',618,626,'고조'],['china','당 태종',626,649,'태종'],
+  ['china','당 고종',649,683,'고종'],['china','중종',683,684,'중종'],
+  ['china','예종',684,690,'예종'],['china','무측천',690,705,'무측천'],
+
+  ['japan','스이코',592,628,'스이코'],['japan','조메이',629,641,'조메이'],
+  ['japan','고교쿠',642,645,'고교쿠'],['japan','고토쿠',645,654,'고토쿠'],
+  ['japan','사이메이',655,661,'사이메이'],['japan','덴지',662,671,'덴지'],
+  ['japan','덴무',673,686,'덴무'],['japan','지토',690,697,'지토'],
+  ['japan','몬무',697,707,'몬무'],
+
+  ['west','헤라클리우스',610,641,'헤라클'],['west','콘스탄스 2세',641,668,'콘스탄스'],
+  ['west','콘스탄티누스 4세',668,685,'콘스탄티누스'],
+  ['west','정통 칼리프',632,661,'정통 칼리프'],['west','무아위야 1세',661,680,'무아위야']
+].map(r=>({c:r[0], n:r[1], s:r[2], e:r[3], short:r[4]}));
+
+/* 사건: [연도, 국가, 제목, 설명, 주요] */
+const RAW = [
+  [589,'china','수, 중국 통일','중국을 다시 하나로 묶은 수나라는 곧 고구려를 압박하기 시작했다.',1],
+  [589,'west','서고트왕국, 가톨릭으로 개종','이베리아반도의 서고트왕국이 가톨릭으로 개종했다.'],
+  [590,'goguryeo','영양왕 즉위','평원왕의 뒤를 이어 영양왕이 즉위했다.'],
+  [592,'japan','스이코 여왕 즉위','야마토 정권에서 여성 통치자가 즉위했다.'],
+  [593,'japan','쇼토쿠 태자 섭정','쇼토쿠 태자가 섭정하며 불교와 중국 제도 도입을 이끌었다.'],
+  [597,'west','잉글랜드 기독교 선교 본격화','아우구스티누스의 선교로 앵글로색슨 잉글랜드에 기독교가 퍼지기 시작했다.'],
+  [598,'goguryeo','수와 전쟁','수 문제의 고구려 침공이 시작됐다.'],
+  [598,'baekje','혜왕 즉위','위덕왕의 뒤를 이어 혜왕이 즉위했다.'],
+  [600,'baekje','무왕 즉위','서동 설화의 주인공 무왕이 즉위했다.'],
+  [600,'japan','견수사 파견','왜가 수에 사신을 보냈다.'],
+  [602,'west','동로마·페르시아 전쟁 시작','동로마와 사산조 페르시아의 장기전이 시작됐다.'],
+  [604,'china','수 양제 즉위','문제의 뒤를 이어 양제가 즉위했다.'],
+  [604,'japan','17조 헌법','쇼토쿠 태자가 17조 헌법을 반포했다.'],
+  [607,'japan','수에 사신 파견','견수사가 다시 수에 파견됐다.'],
+  [610,'west','무함마드의 계시, 헤라클리우스 즉위','아라비아에서 무함마드가 종교적 계시를 받았다고 전해지고, 동로마에서는 헤라클리우스가 즉위했다.',1],
+  [612,'goguryeo','을지문덕 살수대첩','을지문덕이 살수에서 수의 대군을 무너뜨렸다. 수는 이 전쟁으로 급격히 흔들렸다.',1],
+  [614,'west','페르시아, 예루살렘 점령','사산조 페르시아가 예루살렘을 점령했다.'],
+  [618,'china','수 멸망 · 당 건국','이연이 당을 세웠다. 626년 이세민이 태종으로 즉위한다.',1],
+  [618,'goguryeo','영류왕 즉위','영양왕의 뒤를 이어 영류왕이 즉위했다.'],
+  [622,'west','무함마드, 메디나로 이주(헤지라)','이슬람력의 기원이 되는 이주.'],
+  [626,'china','당 태종 즉위','이세민이 태종으로 즉위해 당의 전성기를 열었다.',1],
+  [629,'japan','조메이 즉위','스이코의 뒤를 이어 조메이가 즉위했다.'],
+  [630,'west','무함마드, 메카 장악','무함마드가 메카를 장악하고 아라비아 반도 통일에 다가섰다.'],
+  [630,'china','당의 동돌궐 제압','당이 동돌궐을 무너뜨렸다.'],
+  [631,'goguryeo','천리장성 축조 시작','고구려가 당의 침공에 대비해 천리장성을 쌓기 시작했다.'],
+  [632,'silla','선덕여왕 즉위','신라 최초의 여왕이 진평왕의 뒤를 이어 즉위했다.',1],
+  [632,'west','무함마드 사망, 정통 칼리프 시대 시작','이슬람 공동체가 칼리프 체제로 들어섰다.',1],
+  [634,'silla','분황사 건립','선덕여왕 때 분황사가 세워졌다.'],
+  [636,'west','야르무크 전투','이슬람군이 동로마군을 격파하고 시리아 방면으로 세력을 넓혔다.',1],
+  [638,'west','이슬람, 예루살렘 장악','이슬람 세력이 예루살렘을 차지했다.'],
+  [639,'baekje','미륵사지 서탑 사리 봉안','무왕 때 익산 미륵사지 서탑에 사리가 봉안됐다.'],
+  [641,'baekje','의자왕 즉위','무왕의 뒤를 이어 의자왕이 즉위했다.',1],
+  [641,'japan','조메이 사망','조메이가 사망했다.'],
+  [642,'silla','대야성 함락, 김춘추의 고구려 방문','백제가 대야성을 함락해 김춘추의 딸과 사위가 죽었다. 김춘추는 고구려에 원군을 청했지만 실패했다.',1],
+  [642,'baekje','신라 대규모 공격','의자왕이 신라의 대야성 등 여러 성을 빼앗았다.'],
+  [642,'goguryeo','연개소문 정변, 보장왕 즉위','연개소문이 영류왕을 제거하고 보장왕을 세웠다. 이후 실권은 연개소문에게 있었다.',1],
+  [642,'japan','고교쿠 여왕 즉위','조메이의 뒤를 이어 고교쿠가 즉위했다.'],
+  [642,'west','이슬람, 이집트 정복','이슬람 세력이 이집트를 장악했다.',1],
+  [643,'silla','당에 군사원조 요청','신라가 당에 원군을 요청했다.'],
+  [645,'goguryeo','안시성 전투','당 태종이 직접 고구려를 침공했지만 안시성에서 막혀 물러났다.',1],
+  [645,'silla','황룡사 9층 목탑 완성','선덕여왕 때 황룡사 9층 목탑이 완성됐다.'],
+  [645,'japan','다이카 개신 시작','나카노오에 황자 등이 정변을 일으키고 정치개혁을 추진했다.',1],
+  [647,'silla','비담의 난, 선덕여왕 사망, 진덕여왕 즉위','비담과 염종의 난 속에 선덕여왕이 사망하고 진덕여왕이 즉위했다.',1],
+  [648,'silla','김춘추 당 방문, 나당동맹 성립','김춘추가 당 태종을 만나 나당동맹을 맺었다. 서로의 이해가 맞아떨어진 외교였다.',1],
+  [649,'china','당 고종 즉위','태종의 뒤를 이어 고종이 즉위했다.',1],
+  [650,'silla','당의 연호 사용','신라가 당의 연호를 쓰며 친당 외교를 굳혔다.'],
+  [651,'west','사산조 페르시아 멸망','이슬람 세력이 사산조 페르시아를 무너뜨렸다.',1],
+  [654,'silla','김춘추 즉위 — 태종무열왕','김춘추가 태종무열왕으로 즉위했다.',1],
+  [654,'japan','고토쿠 사망','고토쿠가 사망했다.'],
+  [655,'baekje','신라 공격','백제가 다시 신라를 공격했다.'],
+  [655,'goguryeo','신라 공격','고구려가 신라를 공격했다.'],
+  [655,'japan','사이메이 여왕 즉위','사이메이가 즉위했다.'],
+  [656,'west','이슬람 세계의 제1차 내전','후계자 문제로 이슬람 세계에 내전이 일어났다.',1],
+  [660,'silla','황산벌 전투','김유신이 이끄는 신라군이 황산벌에서 계백의 백제군을 막아섰다.',1],
+  [660,'baekje','계백 전사, 사비성 함락, 백제 멸망','황산벌에서 계백이 전사하고 사비성이 함락되며 백제가 멸망했다.',1],
+  [660,'china','소정방의 백제 공격, 웅진도독부 설치','당이 백제 옛 땅에 웅진도독부를 두었다.'],
+  [661,'silla','문무왕 즉위','태종무열왕이 사망하고 아들 김법민이 문무왕으로 즉위했다.',1],
+  [661,'west','우마이야 왕조 성립','무아위야 1세가 우마이야 왕조를 세웠다. 문무왕 즉위와 같은 해다.',1],
+  [661,'japan','사이메이 사망','사이메이가 사망했다.'],
+  [662,'silla','당군에 군량 지원','신라가 고구려 원정에 나선 당군에 군량을 댔다.'],
+  [662,'baekje','부여풍 중심 부흥운동','왜에 있던 왕자 부여풍이 부흥세력의 중심에 섰다.'],
+  [662,'japan','나카노오에 황자 통치','나카노오에 황자가 실질적으로 통치했다.'],
+  [663,'baekje','백강 전투 패배','백제 부흥군과 왜의 지원군이 나당연합군에 패배했다. 부흥운동은 결정적 타격을 받았다.',1],
+  [663,'silla','나당연합군 승리','신라·당 연합군이 백강(백촌강)에서 승리했다.',1],
+  [663,'china','계림주도독부 설치','당이 신라에 계림주도독부를 두었다.'],
+  [663,'japan','백제 지원군 패배','왜의 지원군이 백강에서 패배하고 한반도 개입이 위축됐다.'],
+  [664,'japan','미즈키 등 방어시설 건설','왜가 외침에 대비해 방어시설을 쌓았다.'],
+  [664,'west','휘트비 종교회의','잉글랜드 교회가 로마 방식을 따르기로 정리됐다.'],
+  [665,'baekje','부여융과 신라의 취리산 회맹','부여융과 신라가 취리산에서 맹세했다.'],
+  [666,'goguryeo','연개소문 사망, 권력투쟁','연개소문이 사망하고 고구려 내부에 권력투쟁이 벌어졌다(사망 연도는 665·666년 견해 차이).',1],
+  [667,'goguryeo','내부 분열 심화','고구려 내부 분열이 깊어졌다.'],
+  [667,'japan','오미오쓰궁 천도','왜가 오미오쓰궁으로 수도를 옮겼다.'],
+  [668,'goguryeo','고구려 멸망','나당연합군이 평양성을 함락시켰다. 수·당의 침공을 여러 차례 막아낸 고구려가 내부 분열 끝에 무너졌다.',1],
+  [668,'china','안동도호부 설치','당이 고구려 옛 땅에 안동도호부를 두었다.'],
+  [668,'japan','덴지 정식 즉위','덴지가 정식으로 즉위했다(실질 통치는 662년부터).'],
+  [668,'west','콘스탄티누스 4세 즉위','동로마에서 콘스탄티누스 4세가 즉위했다.'],
+  [669,'china','한반도 지배 추진','당이 한반도에 대한 직접 지배를 밀어붙였다.'],
+  [670,'silla','나당전쟁 본격화','백제·고구려를 멸망시킨 신라와 당이 서로 적이 되었다.',1],
+  [670,'west','카이르완 건설','이슬람 세력이 북아프리카 카이르완을 세웠다.'],
+  [671,'silla','백제 옛 영토 장악 확대','신라가 백제 옛 땅으로 세력을 넓혔다.'],
+  [671,'japan','덴지 사망','덴지가 사망했다.'],
+  [672,'silla','석문 전투 패배','신라군이 석문에서 당군에 패했다.'],
+  [672,'japan','임신의 난','왕위 계승을 둘러싼 내전이 벌어졌다.'],
+  [673,'silla','김유신 사망','삼국통일전쟁의 핵심 장군 김유신이 사망했다.',1],
+  [673,'japan','덴무 즉위','임신의 난에서 이긴 덴무가 즉위했다.'],
+  [674,'silla','안승을 보덕국왕에 책봉','신라가 고구려 유민 지도자 안승을 보덕국왕으로 삼았다.'],
+  [674,'china','문무왕의 관작 박탈','당이 문무왕의 관작을 박탈하며 압박했다.'],
+  [675,'silla','매소성 전투 승리','신라군이 매소성에서 당군을 크게 이겼다.',1],
+  [676,'silla','기벌포 전투 승리, 삼국통일','기벌포에서 당의 수군을 막아내며 나당전쟁이 사실상 끝났다. 삼국통일이 완성된 해로 평가된다.',1],
+  [676,'china','한반도 원정군 철수','당이 한반도 원정군을 물리고 안동도호부를 요동으로 옮겼다.',1],
+  [677,'goguryeo','보장왕의 요동 귀환','보장왕이 당에 의해 요동으로 옮겨졌다.'],
+  [680,'west','카르발라 사건','이슬람 종파 갈등이 깊어졌다.'],
+  [681,'silla','문무왕 사망, 신문왕 즉위','아버지의 통일전쟁을 승리로 이끈 문무왕이 사망하고 신문왕이 즉위했다.',1],
+  [681,'west','제1차 불가리아제국 성립','발칸반도에 불가리아제국이 들어섰다.'],
+  [682,'silla','국학 설립','신라가 국학을 세워 유학 교육을 시작했다.'],
+  [683,'china','고종 사망, 중종 즉위','당 고종이 사망하고 중종이 즉위했다.'],
+  [684,'silla','보덕국 병합','신라가 보덕국을 흡수했다.'],
+  [684,'china','예종 즉위, 무측천 실권 장악','예종이 즉위했지만 실권은 무측천에게 있었다.'],
+  [685,'silla','9주 5소경 체제 정비','신라가 지방 체제를 9주 5소경으로 정비했다.'],
+  [686,'japan','덴무 사망','덴무가 사망했다.'],
+  [689,'silla','관료전 지급','신라가 관료전을 지급하며 녹읍 폐지로 나아갔다.'],
+  [690,'china','무측천 황제 즉위, 주 건국','무측천이 황제가 되어 국호를 주(周)로 바꿨다.',1],
+  [690,'japan','지토 여왕 즉위','지토가 즉위했다.'],
+  [692,'silla','효소왕 즉위','신문왕의 뒤를 이어 효소왕이 즉위했다.'],
+  [694,'japan','후지와라쿄 천도','왜가 후지와라쿄로 수도를 옮겼다.'],
+  [697,'japan','몬무 즉위','몬무가 즉위했다.'],
+  [698,'goguryeo','대조영, 발해 건국','대조영이 발해를 세웠다. 신라와 발해가 공존하는 남북국 시대가 열린다.',1],
+  [701,'japan','다이호 율령 제정','일본이 율령 체제를 정비했다.'],
+  [711,'west','이슬람, 이베리아반도 진출','이슬람 세력이 이베리아반도로 들어가 서고트왕국이 무너졌다.']
+];
+const EVENTS = RAW.map((e,i)=>({id:i, y:e[0], c:e[1], t:e[2], d:e[3]||'', star:!!e[4]}));
+
+/* 신라 왕 기준 시대 */
+const ERAS = [
+  {key:'jp', n:'진평왕', s:579, e:632, head:'수나라의 통일, 그리고 삼국의 대립',
+   line:'중국이 다시 하나로 묶이자 고구려는 거대한 왕조와 정면으로 맞서야 했다. 신라와 백제는 한반도 주도권을 두고 다퉜다.',
+   west:'동로마는 페르시아와 오랜 전쟁을 벌였고, 610년 아라비아에서 무함마드가 계시를 받았다. 632년 그가 사망하며 이슬람 세력이 급성장하기 시작한다.'},
+  {key:'sd', n:'선덕여왕', s:632, e:647, head:'642년, 삼국의 운명이 갈린 해',
+   line:'신라 최초의 여왕. 백제는 의자왕이, 고구려는 연개소문이 실권을 쥐며 신라는 사방에서 압박을 받았다.',
+   west:'무함마드 사망(632) 뒤 정통 칼리프 시대가 열려 이슬람이 시리아·이집트·페르시아로 빠르게 번졌다.'},
+  {key:'jd', n:'진덕여왕', s:647, e:654, head:'나당동맹 — 당과 손을 잡다',
+   line:'642년의 위기를 당과의 동맹으로 돌파했다. 648년 김춘추의 당 방문으로 나당동맹이 성립한다.',
+   west:'이슬람이 사산조 페르시아를 멸망시켰고(651), 프랑크왕국은 메로빙거 왕조 시대였다.'},
+  {key:'my', n:'태종무열왕', s:654, e:661, head:'백제의 멸망',
+   line:'김춘추가 왕이 되어 통일전쟁을 시작했다. 660년 황산벌과 사비성, 두 번의 승리로 백제가 무너졌다.',
+   west:'이슬람 세계에서 후계자 문제로 내전이 벌어졌다(656). 이 틈에 세력 다툼이 이어졌다.'},
+  {key:'mw', n:'문무왕', s:661, e:681, head:'삼국통일, 그리고 나당전쟁',
+   line:'아버지가 연 통일전쟁을 이어 668년 고구려를 멸망시켰고, 곧이어 동맹국 당과 싸워 676년 한반도의 지배권을 지켜냈다.',
+   west:'문무왕 즉위와 같은 661년, 무아위야 1세가 우마이야 왕조를 세웠다. 동로마는 674~678년 콘스탄티노폴리스 공방을 치렀다.'},
+  {key:'sm', n:'신문왕', s:681, e:692, head:'통일신라의 뼈대를 세우다',
+   line:'국학을 세우고 9주 5소경 체제를 정비했다. 전쟁이 끝난 뒤 나라의 틀을 다듬는 시기였다.',
+   west:'이슬람 제2차 내전과 동로마의 발칸 재편. 690년 무측천이 황제가 되고, 같은 해 일본에서는 지토가 즉위했다.'}
+];
+
+/* 인물 도감 */
+const PEOPLE = [
+  {id:'p1',c:'silla',n:'선덕여왕',r:'재위 632~647',sum:'신라 최초의 여왕',
+   det:'김유신과 김춘추가 활약할 수 있는 정치적 기반을 마련했다. 백제와 고구려의 압박 속에서 당나라와의 외교를 강화했고, 분황사(634)와 황룡사 9층 목탑(645)을 세웠다. 647년 비담과 염종의 난 속에 사망했다.'},
+  {id:'p2',c:'silla',n:'진덕여왕',r:'재위 647~654',sum:'나당동맹 성립기의 통치자',
+   det:'선덕여왕의 뒤를 이어 즉위했다. 648년 김춘추를 당에 보내 나당동맹을 맺었고, 650년부터 당의 연호를 쓰며 친당 외교를 굳혔다.'},
+  {id:'p3',c:'silla',n:'김춘추 · 태종무열왕',r:'재위 654~661',sum:'외교 전략가, 통일전쟁의 설계자',
+   det:'642년 대야성에서 딸과 사위를 잃고 고구려에 원군을 청했지만 실패했다. 648년 당에 가서 태종과 동맹을 맺었고, 654년 왕위에 올라 660년 백제를 멸망시켰다.'},
+  {id:'p4',c:'silla',n:'김유신',r:'595~673',sum:'삼국통일전쟁의 핵심 장군',
+   det:'660년 황산벌 전투를 이끌어 백제 정벌의 길을 열었다. 김춘추의 부인 문명왕후가 그의 누이여서 문무왕의 외삼촌이 된다. 673년 사망했다.'},
+  {id:'p5',c:'silla',n:'김법민 · 문무왕',r:'재위 661~681',sum:'삼국통일을 완성한 왕',
+   det:'태종무열왕의 아들. 아버지가 시작한 통일전쟁을 이어 668년 고구려를 멸망시켰고, 670년부터 나당전쟁을 치러 676년 당의 지배 시도를 막아냈다. 드라마 《문무》의 주인공.'},
+  {id:'p6',c:'silla',n:'김인문',r:'7세기',sum:'문무왕의 동생, 대당 외교 담당',
+   det:'문무왕의 동생으로 당에 머물며 외교를 맡았다. 나당전쟁 와중에도 당과의 창구 역할을 했다.'},
+
+  {id:'p7',c:'baekje',n:'무왕',r:'재위 600~641',sum:'서동 설화의 주인공',
+   det:'익산 지역을 중시하며 국력을 키웠고 신라와 지속적으로 대립했다. 639년 미륵사지 서탑에 사리를 봉안했다.'},
+  {id:'p8',c:'baekje',n:'의자왕',r:'재위 641~660',sum:'백제의 마지막 왕',
+   det:'즉위 초 신라를 적극적으로 공격해 642년 대야성 등 여러 성을 점령했다. 그러나 660년 황산벌에서 계백이 전사하고 사비성이 함락되며 백제가 멸망했다.'},
+  {id:'p9',c:'baekje',n:'계백',r:'7세기',sum:'황산벌 전투의 장군',
+   det:'660년 김유신의 신라군에 맞서 황산벌에서 싸우다 전사했다. 백제 멸망의 마지막 장면을 장식하는 인물이다.'},
+  {id:'p10',c:'baekje',n:'복신',r:'7세기',sum:'백제 부흥운동의 지도자',
+   det:'660년 멸망 뒤 도침, 흑치상지 등과 함께 부흥운동을 이끌었다. 663년 백강 전투에서 패배하며 부흥운동은 결정적 타격을 받았다.'},
+  {id:'p11',c:'baekje',n:'부여풍',r:'7세기',sum:'부흥세력이 추대한 왕',
+   det:'왜에 머물던 왕자로, 백제 부흥세력이 왕으로 추대했다. 왜의 지원을 끌어내 663년 백강 전투를 치렀다.'},
+
+  {id:'p12',c:'goguryeo',n:'보장왕',r:'재위 642~668',sum:'고구려의 마지막 왕',
+   det:'642년 연개소문의 정변으로 즉위했다. 연개소문 사후 권력투쟁과 나당연합군의 공격 속에 668년 고구려가 멸망하며 왕위를 잃었다.'},
+  {id:'p13',c:'goguryeo',n:'연개소문',r:'~665/666',sum:'정변 이후 고구려의 실권자',
+   det:'642년 정변으로 영류왕을 제거하고 보장왕을 세웠다. 천리장성 축조를 지휘하며 당의 침공에 맞섰다. 사망 연도는 사료에 따라 665년 또는 666년으로 본다.'},
+
+  {id:'p14',c:'china',n:'이세민 · 당 태종',r:'재위 626~649',sum:'당의 전성기를 연 황제',
+   det:'당나라의 전성기 기반을 마련했다. 645년 고구려를 침공했으나 안시성에서 뜻을 이루지 못하고 철수했고, 648년 신라와 나당동맹을 맺었다.'},
+  {id:'p15',c:'china',n:'이치 · 당 고종',r:'재위 649~683',sum:'백제·고구려 정복을 추진한 황제',
+   det:'소정방을 보내 백제를, 이세적을 보내 고구려를 무너뜨리고 한반도에 통치기관을 두려 했다. 그러나 나당전쟁에서 밀려 676년 원정군을 물렸다.'},
+  {id:'p16',c:'japan',n:'나카노오에 황자 · 덴지',r:'덴지 668 즉위',sum:'다이카 개신 주도, 백제 지원',
+   det:'645년 정변을 일으켜 다이카 개신을 이끌었다. 660년 백제가 멸망하자 지원군을 보냈고, 663년 백강 전투에서 패한 뒤 일본은 방어체제를 강화했다. 훗날 덴지 천황이 된다.'},
+
+  {id:'p17',c:'west',n:'무아위야 1세',r:'661~680',sum:'우마이야 왕조의 창건자',
+   det:'661년 우마이야 왕조를 세웠다. 문무왕이 즉위한 바로 그해였다. 다마스쿠스를 수도로 이슬람 제국의 틀을 잡았다.'},
+  {id:'p18',c:'west',n:'헤라클리우스',r:'610~641',sum:'동로마제국의 황제',
+   det:'페르시아와의 장기전을 치르며 동로마를 지켰다. 그러나 그의 말년에 이슬람 세력이 시리아로 밀려들기 시작했다.'}
+];
+
+/* ══════════════════ 도우미 ══════════════════ */
+const $ = s=>document.querySelector(s);
+const cssVar = k=>`var(${k})`;
+const cc = c=>`var(--c-${c})`;
+const esc = s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const norm = s=>String(s).replace(/\s+/g,'').toLowerCase();
+
+function rulersAt(y){ return RULERS.filter(r=>r.s<=y && r.e>=y); }
+function reignStr(r){ return `${r.s}~${r.e}`; }
+function evByYear(){ const m={}; EVENTS.forEach(e=>{(m[e.y]=m[e.y]||[]).push(e)}); return m; }
+const BYYEAR = evByYear();
+
+/* 검색용 색인: 사건 + 그 해 그 나라의 왕 이름 */
+EVENTS.forEach(e=>{
+  const kings = RULERS.filter(r=>r.c===e.c && r.s<=e.y && r.e>=e.y).map(r=>r.n).join(' ');
+  e.hay = norm(e.y+' '+e.t+' '+e.d+' '+C[e.c].name+' '+kings);
+});
+
+const STATE = {
+  tab:'era', king:'sd', country:'all', q:'', view:'list'
+};
+try{
+  const s = JSON.parse(sessionStorage.getItem('munmu')||'{}');
+  Object.assign(STATE, s.era||{});
+  if(!ERAS.some(e=>e.key===STATE.king)) STATE.king='sd';
+}catch(_){}
+function save(){ try{ sessionStorage.setItem('munmu', JSON.stringify({era:{tab:STATE.tab,king:STATE.king,country:STATE.country,view:STATE.view}})); }catch(_){} }
+
+/* ══════════════════ 탭 전환 ══════════════════ */
+function setTab(t){
+  STATE.tab = t; save();
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===t?'true':'false'));
+  ['era','tl','people'].forEach(v=>{
+    document.getElementById('view-'+v).hidden = (v!==t);
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* ══════════════════ 시대 ══════════════════ */
+function renderChips(){
+  const box = $('#kingChips');
+  box.innerHTML = ERAS.map(e=>
+    `<button data-k="${e.key}" aria-pressed="${e.key===STATE.king}">${esc(e.n)}</button>`
+  ).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ STATE.king=b.dataset.k; save(); renderEra(); renderChips(); });
+}
+
+function renderEra(){
+  const era = ERAS.find(e=>e.key===STATE.king) || ERAS[1];
+  const hero = $('#eraHero');
+  const lo=580, hi=705;
+  const pct = y=>((y-lo)/(hi-lo)*100).toFixed(1)+'%';
+  const left = Math.max(0,(era.s-lo)/(hi-lo))*100;
+  const width = Math.max(2.5,(era.e-era.s)/(hi-lo))*100;
+  hero.innerHTML = `
+    <div class="kicker">${esc(era.head)}</div>
+    <h2>${esc(era.n)}</h2>
+    <div class="reign">재위 ${era.s}~${era.e}</div>
+    <p>${esc(era.line)}</p>
+    <div class="spark"><i style="left:${left}%;width:${width}%"></i></div>
+    <div class="spark-l"><span class="a" style="left:0">580</span><span style="left:${pct(632)}">632 선덕</span><span style="left:${pct(661)}">661 문무</span><span class="b" style="left:100%">705</span></div>
+  `;
+  hero.onclick = e=>{ if(e.target.closest('.spark')) return; openPersonByName(era.n); };
+
+  /* 동시대 통치자 */
+  const box = $('#eraRulers');
+  let html = '';
+  ['baekje','goguryeo','china','japan'].forEach(c=>{
+    const rs = RULERS.filter(r=>r.c===c && r.s<=era.e && r.e>=era.s);
+    if(!rs.length) return;
+    html += `<button class="r" style="--cc:${cc(c)}" data-c="${c}">
+      <span class="cn">${C[c].name}</span>
+      <span class="nm">${rs.map(r=>esc(r.n)).join(' · ')}</span>
+      <span class="yr">${rs.map(r=>r.s+'~'+r.e).join(' / ')}</span>
+    </button>`;
+  });
+  /* 신라 자신은 별도 카드로 */
+  const sr = RULERS.filter(r=>r.c==='silla' && r.s<=era.e && r.e>=era.s);
+  html = `<button class="r" style="--cc:${cc('silla')}" data-c="silla">
+      <span class="cn">신라</span>
+      <span class="nm">${sr.map(r=>esc(r.n)).join(' · ')}</span>
+      <span class="yr">${sr.map(r=>r.s+'~'+r.e).join(' / ')}</span>
+    </button>` + html;
+  box.innerHTML = html;
+  box.querySelectorAll('.r').forEach(b=>b.onclick=()=>openCountryEra(b.dataset.c, era));
+
+  $('#eraWest').innerHTML = `<div class="t">그때 서양·중동</div><p>${esc(era.west)}</p>`;
+
+  const evs = EVENTS.filter(e=>e.y>=era.s && e.y<=era.e).sort((a,b)=>a.y-b.y);
+  $('#eraCount').textContent = `${evs.length}건`;
+  $('#eraEvents').innerHTML = evs.map(e=>evBtn(e)).join('');
+  bindEv($('#eraEvents'));
+}
+
+function evBtn(e){
+  return `<button class="ev" data-ev="${e.id}" style="--cc:${cc(e.c)}">
+    <span class="y">${e.y}</span>
+    <span class="b"><span class="c">${C[e.c].name}</span><span class="t">${esc(e.t)}${e.star?'<span class="star">★</span>':''}</span></span>
+  </button>`;
+}
+function bindEv(root){
+  root.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>openEvent(+b.dataset.ev));
+}
+
+/* ══════════════════ 연표 ══════════════════ */
+function renderFilters(){
+  const items = [['all','전체'],...ORDER.map(c=>[c,C[c].name])];
+  $('#filters').innerHTML = items.map(([k,n])=>
+    `<button data-f="${k}" aria-pressed="${k===STATE.country}" style="--cc:${k==='all'?'var(--ink-faint)':cc(k)}">
+      <i></i>${n}</button>`).join('');
+  $('#filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    STATE.country=b.dataset.f; save(); renderFilters(); renderTL();
+  });
+}
+
+function filtered(){
+  const q = norm(STATE.q);
+  return EVENTS.filter(e=>{
+    if(STATE.country!=='all' && e.c!==STATE.country) return false;
+    if(q && !e.hay.includes(q)) return false;
+    return true;
+  }).sort((a,b)=>a.y-b.y || a.id-b.id);
+}
+
+function renderTL(){
+  const wrap = $('#tlList');
+  const chart = $('#tlChart');
+  if(STATE.view==='chart'){ wrap.hidden=true; chart.hidden=false; renderChart(); return; }
+  wrap.hidden=false; chart.hidden=true;
+
+  const evs = filtered();
+  if(!evs.length){
+    wrap.innerHTML = `<div class="empty">조건에 맞는 사건이 없습니다.<br>다른 이름이나 연도로 찾아보세요.</div>`;
+    return;
+  }
+  const groups = {};
+  evs.forEach(e=>{(groups[e.y]=groups[e.y]||[]).push(e)});
+  const hot = y=>[589,612,618,632,642,645,648,660,661,663,668,670,676,681,698].includes(y);
+  wrap.innerHTML = '<div class="tl">' + Object.keys(groups).sort((a,b)=>a-b).map(y=>{
+    const list = groups[y];
+    return `<div class="tl-year ${hot(+y)?'hot':''}">
+      <div class="yl">${y}</div>
+      <div class="body">${list.map(e=>
+        `<button class="tlev" data-ev="${e.id}" style="--cc:${cc(e.c)}">
+          <span class="c">${C[e.c].name}</span>${esc(e.t)}${e.star?'<span class="star">★</span>':''}
+        </button>`).join('')}</div>
+    </div>`;
+  }).join('') + '</div>';
+  bindEv(wrap);
+}
+
+/* 왕조 띠 */
+function renderChart(){
+  const START=580, END=706, PP=15;
+  const W = (END-START)*PP;
+  const rows = ['silla','baekje','goguryeo','china','japan'];
+  let axis = '';
+  for(let y=580;y<=700;y+=10){
+    axis += `<span style="left:${(y-START)*PP}px${y===580?';transform:none':''}">${y}</span>`;
+  }
+  const marks = [632,661,668,676];
+
+  let html = `<div class="chart-axis"><div class="lab"></div><div class="trk" style="width:${W}px">${axis}</div></div>`;
+  rows.forEach(c=>{
+    const rs = RULERS.filter(r=>r.c===c);
+    let bars = '';
+    for(let y=580;y<=700;y+=10) bars += `<div class="grid" style="left:${(y-START)*PP}px"></div>`;
+    rs.forEach(r=>{
+      const l = (Math.max(r.s,START)-START)*PP;
+      const w = Math.max(7,(Math.min(r.e,END)-Math.max(r.s,START))*PP-1);
+      const wide = w>130;
+      bars += `<button class="bar${wide?' wide':''}" data-r="${RULERS.indexOf(r)}" title="${esc(r.n)} ${r.s}~${r.e}"
+        style="left:${l}px;width:${w}px;background:${cc(c)}">${w>34?esc(r.short):''}</button>`;
+    });
+    html += `<div class="chart-row"><div class="lab">${C[c].name}</div><div class="trk" style="width:${W}px">${bars}</div></div>`;
+  });
+  html += `<div class="chart-row" style="height:26px"><div class="lab"></div><div class="trk" style="width:${W}px;position:relative">${marks.map(y=>
+    `<span style="position:absolute;left:${(y-START)*PP}px;transform:translateX(-50%);font-size:9.5px;color:var(--gold);font-weight:700">${y}</span>`).join('')}</div></div>`;
+  $('#chart').innerHTML = html;
+  $('#chart').querySelectorAll('.bar').forEach(b=>b.onclick=()=>openRuler(+b.dataset.r));
+  const sc = document.querySelector('.chart-scroll');
+  if(sc && !sc.dataset.init){ sc.dataset.init='1'; sc.scrollLeft = Math.max(0,(632-START)*PP-24); }
+  $('#chartLegend').innerHTML = rows.map(c=>`<span style="--cc:${cc(c)}"><i></i>${C[c].name}</span>`).join('')
+    + '<span style="opacity:.7">※ 서양은 연표 탭의 사건으로 확인</span>';
+}
+
+/* ══════════════════ 인물 ══════════════════ */
+function renderPeople(){
+  const box = $('#peopleList');
+  let html = '';
+  ORDER.forEach(c=>{
+    const list = PEOPLE.filter(p=>p.c===c);
+    if(!list.length) return;
+    html += `<div class="pgroup" style="--cc:${cc(c)}"><h3><i></i>${C[c].name}</h3>`;
+    html += list.map(p=>`
+      <div class="acc" data-acc="${p.id}">
+        <button data-p="${p.id}">
+          <span class="nm">${esc(p.n)}</span>
+          <span class="yr">${esc(p.r)}</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="inner" hidden>
+          <div class="sum">${esc(p.sum)}</div>
+          <div>${esc(p.det)}</div>
+          <button class="link" data-go="${p.id}">연표에서 보기 →</button>
+        </div>
+      </div>`).join('');
+    html += '</div>';
+  });
+  box.innerHTML = html;
+  box.querySelectorAll('.acc > button').forEach(b=>{
+    b.onclick=()=>{
+      const acc = b.parentElement, inner = acc.querySelector('.inner'), chev = b.querySelector('.chev');
+      const open = inner.hidden;
+      inner.hidden = !open;
+      chev.style.transform = open ? 'rotate(180deg)' : '';
+    };
+  });
+  box.querySelectorAll('[data-go]').forEach(b=>b.onclick=(ev)=>{
+    ev.stopPropagation();
+    const p = PEOPLE.find(x=>x.id===b.dataset.go);
+    openPerson(p);
+  });
+}
+
+/* ══════════════════ 드로어 ══════════════════ */
+let drawerOpen=false;
+function openDrawer(kicker,title,body,color){
+  $('#dKicker').textContent = kicker;
+  $('#dTitle').textContent = title;
+  $('#dHead').style.setProperty('--cc', color || 'var(--gold)');
+  $('#dKicker').style.color = color || 'var(--gold)';
+  $('#dBody').innerHTML = body;
+  $('#dBody').scrollTop = 0;
+  $('#scrim').classList.add('on');
+  $('#drawer').classList.add('on');
+  drawerOpen=true;
+  $('#dBody').querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>openEvent(+b.dataset.ev));
+  $('#dBody').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>openRuler(+b.dataset.r));
+  $('#dBody').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openPerson(PEOPLE.find(x=>x.id===b.dataset.p)));
+}
+function closeDrawer(){
+  $('#scrim').classList.remove('on');
+  $('#drawer').classList.remove('on');
+  drawerOpen=false;
+}
+$('#scrim').onclick = closeDrawer;
+$('#dClose').onclick = closeDrawer;
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && drawerOpen) closeDrawer(); });
+
+function openEvent(id){
+  const e = EVENTS[id];
+  const same = (BYYEAR[e.y]||[]).filter(x=>x.id!==e.id);
+  const rs = rulersAt(e.y);
+  let body = '';
+  if(e.d) body += `<p class="lead">${esc(e.d)}</p>`;
+  body += `<h4>이 해의 통치자 (${e.y})</h4>`;
+  body += `<div class="mini">${rs.map(r=>`<button data-r="${RULERS.indexOf(r)}" style="--cc:${cc(r.c)}"><b>${C[r.c].name}</b>${esc(r.n)}</button>`).join('') || '<span style="font-size:12.5px">해당 없음</span>'}</div>`;
+  if(same.length){
+    body += `<h4>같은 해, 다른 나라</h4><ul class="rel">` + same.map(x=>
+      `<li><b>${C[x.c].name}</b>${esc(x.t)}</li>`).join('') + '</ul>';
+  }
+  openDrawer(`${e.y}년 · ${C[e.c].name}`, e.t, body, cc(e.c));
+}
+
+function openRuler(i){
+  const r = RULERS[i];
+  const person = PEOPLE.find(p=>norm(p.n).includes(norm(r.n.replace(/\s/g,'').slice(0,2))) && p.c===r.c);
+  const evs = EVENTS.filter(e=>e.c===r.c && e.y>=r.s && e.y<=r.e).sort((a,b)=>a.y-b.y);
+  const contemp = RULERS.filter(x=>x.c==='silla' && x.s<=r.e && x.e>=r.s);
+  let body = `<p class="lead">${C[r.c].name} · 재위 ${r.s}~${r.e}</p>`;
+  if(r.c!=='silla' && contemp.length){
+    body += `<h4>이때 신라</h4><div class="mini">${contemp.map(x=>`<button data-r="${RULERS.indexOf(x)}" style="--cc:${cc('silla')}"><b>신라</b>${esc(x.n)}</button>`).join('')}</div>`;
+  }
+  if(evs.length){
+    body += `<h4>재위 중의 사건</h4><ul class="rel">` + evs.slice(0,12).map(e=>
+      `<li><b>${e.y}</b>${esc(e.t)}</li>`).join('') + '</ul>';
+    if(evs.length>12) body += `<p style="font-size:12px;color:var(--ink-faint)">외 ${evs.length-12}건은 연표에서 볼 수 있습니다.</p>`;
+  }else{
+    body += `<p style="font-size:12.5px">이 기간에 따로 정리한 사건은 없습니다.</p>`;
+  }
+  openDrawer(`${C[r.c].name} · ${r.s}~${r.e}`, r.n, body, cc(r.c));
+}
+
+function openPerson(p){
+  if(!p){ closeDrawer(); return; }
+  const evs = EVENTS.filter(e=>{
+    if(e.c!==p.c) return false;
+    const nm = norm(p.n);
+    if(nm.includes(norm(e.t.slice(0,2)))) return true;
+    return false;
+  });
+  let body = `<p class="lead">${esc(p.sum)}</p><p>${esc(p.det)}</p>`;
+  const eraR = RULERS.filter(x=>x.c===p.c).find(x=>norm(p.n).includes(norm(x.n.replace(/\s/g,'').slice(0,2))));
+  if(eraR){
+    const rel = EVENTS.filter(e=>e.c===p.c && e.y>=eraR.s && e.y<=eraR.e).sort((a,b)=>a.y-b.y);
+    if(rel.length) body += `<h4>${esc(eraR.n)} 재위 시기 (${eraR.s}~${eraR.e})</h4><ul class="rel">`+
+      rel.slice(0,10).map(e=>`<li><b>${e.y}</b>${esc(e.t)}</li>`).join('')+`</ul>`;
+  }
+  body += `<button class="link" style="margin-top:14px" data-r="${RULERS.findIndex(x=>x.c===p.c && norm(p.n).includes(norm(x.n.replace(/\s/g,'').slice(0,2))))}">왕조 띠에서 보기 →</button>`;
+  openDrawer(C[p.c].name + ' · 인물 도감', p.n, body, cc(p.c));
+}
+function openPersonByName(n){
+  const p = PEOPLE.find(x=>norm(x.n).includes(norm(n)));
+  if(p) openPerson(p);
+}
+function openCountryEra(c, era){
+  const rs = RULERS.filter(r=>r.c===c && r.s<=era.e && r.e>=era.s);
+  if(rs.length===1){ openRuler(RULERS.indexOf(rs[0])); return; }
+  let body = `<p class="lead">${era.n} 시대(${era.s}~${era.e})의 ${C[c].name} 통치자</p><div class="mini">`+
+    rs.map(r=>`<button data-r="${RULERS.indexOf(r)}" style="--cc:${cc(c)}"><b>${r.s}</b>${esc(r.n)}</button>`).join('')+`</div>`;
+  openDrawer(`${C[c].name} · ${era.s}~${era.e}`, rs.map(r=>r.n).join(' · '), body, cc(c));
+}
+
+/* ══════════════════ 검색·토글 ══════════════════ */
+$('#q').addEventListener('input', e=>{
+  STATE.q = e.target.value;
+  $('#searchWrap').classList.toggle('has', !!STATE.q);
+  renderTL();
+});
+$('#qClear').onclick = ()=>{
+  STATE.q=''; $('#q').value=''; $('#searchWrap').classList.remove('has'); renderTL(); $('#q').focus();
+};
+$('#viewToggle').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  STATE.view = b.dataset.v; save();
+  $('#viewToggle').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.v===STATE.view));
+  renderTL();
+});
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+
+/* ══════════════════ 시작 ══════════════════ */
+renderChips();
+renderEra();
+renderFilters();
+renderTL();
+renderPeople();
+$('#viewToggle').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.v===STATE.view));
+setTab(STATE.tab);
+</script>
+</body>
+</html>
